@@ -1,0 +1,491 @@
+@font-face {
+  font-family: "Hustlers Demo";
+  src: url("./assets/fonts/HustlersDEmo-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030611;
+  color: white;
+  font-family: "Segoe UI", Arial, sans-serif;
+  touch-action: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+#universo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #10152b 0%, #050918 48%, #02030b 100%);
+}
+
+#escena3D {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#escena3D.visible {
+  opacity: 1;
+}
+
+#escena3D canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* BIENVENIDA */
+
+#bienvenida {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(88, 34, 170, .22), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(0, 155, 205, .17), transparent 34%),
+    #050515;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#bienvenida.oculta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.estrellas-fondo {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 70% 60%, #b5dfff 50%, transparent 100%),
+    radial-gradient(2px 2px at 40% 80%, #e3aaff 50%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, white 50%, transparent 100%);
+  background-size: 180px 180px, 230px 230px, 150px 150px, 120px 120px;
+  opacity: .75;
+}
+
+.bienvenida-contenido {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 850px);
+  padding: 20px;
+}
+
+.sobre-titulo {
+  color: #a7e5ff;
+  font-size: 12px;
+  letter-spacing: 7px;
+  margin-bottom: 32px;
+}
+
+.bienvenida-contenido h1 {
+  font-family: "Hustlers Demo", sans-serif;
+  font-size: clamp(45px, 8vw, 100px);
+  font-weight: normal;
+  line-height: 1.12;
+}
+
+.bienvenida-contenido h1 span {
+  display: block;
+  color: #c99aff;
+  text-shadow: 0 0 15px #a45cff, 0 0 45px #8239e9;
+}
+
+.descripcion {
+  color: #ded9ee;
+  margin: 38px 0;
+  font-size: 16px;
+}
+
+#entrarUniverso {
+  border: 1px solid #5d43ee;
+  border-radius: 50px;
+  padding: 19px 38px;
+  color: white;
+  background: rgba(4, 2, 136, 0.13);
+  letter-spacing: 3px;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(82, 58, 216, 0.5);
+  transition: .3s;
+}
+
+#entrarUniverso:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 45px rgba(164, 92, 255, .85);
+}
+
+#entrarUniverso span {
+  color: #a7edff;
+  margin-left: 9px;
+}
+
+.pie {
+  color: #9995b3;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 27px;
+}
+
+/* ENCABEZADO */
+
+#encabezado {
+  position: absolute;
+  z-index: 5;
+  top: 25px;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#encabezado.visible {
+  opacity: 1;
+}
+
+#encabezado p {
+  color: #a6eaff;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+#encabezado h2 {
+  color: #f0eaff;
+  font-size: clamp(15px, 2vw, 23px);
+  font-weight: 300;
+  margin-top: 8px;
+}
+
+/* INDICACIONES */
+
+#ayuda {
+  position: absolute;
+  z-index: 5;
+  bottom: 25px;
+  width: 100%;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c4d7ec;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+}
+
+#ayuda.visible {
+  opacity: .8;
+}
+
+#ayuda span:first-child {
+  color: #66eaff;
+  font-size: 17px;
+  vertical-align: middle;
+}
+
+.separador {
+  color: #6deaff;
+  padding: 0 10px;
+}
+
+/* CONTROL DE MÚSICA */
+
+#musica {
+  position: absolute;
+  z-index: 8;
+  top: 24px;
+  right: 25px;
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(102, 222, 255, .55);
+  background: rgba(5, 18, 38, .65);
+  color: #d7f8ff;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 1s ease, background .3s;
+  backdrop-filter: blur(10px);
+}
+
+#musica.visible {
+  opacity: 1;
+}
+
+#musica.activa {
+  background: rgba(20, 110, 150, .45);
+  box-shadow: 0 0 18px rgba(48, 210, 255, .35);
+}
+
+#iconoMusica {
+  font-size: 16px;
+  margin-right: 7px;
+}
+
+/* SPLASH DE DEDICATORIA */
+
+#splash {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 5, 19, .72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+#splash.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.splash-particulas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(30, 160, 255, .16), transparent 35%),
+    radial-gradient(circle at 20% 25%, rgba(156, 72, 255, .12), transparent 25%);
+  animation: pulsoGalactico 4s ease-in-out infinite;
+}
+
+@keyframes pulsoGalactico {
+  0%, 100% { transform: scale(1); opacity: .5; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.splash-contenido {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 600px);
+  padding: 42px 35px;
+  border: 1px solid rgba(87, 218, 255, .55);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top, rgba(65, 91, 164, .2), transparent 70%),
+    rgba(5, 8, 27, .93);
+  text-align: center;
+  box-shadow:
+    0 0 25px rgba(38, 191, 255, .2),
+    0 0 80px rgba(83, 67, 255, .18),
+    inset 0 0 35px rgba(59, 183, 255, .08);
+  transform: scale(.75) translateY(30px);
+  opacity: 0;
+}
+
+#splash.visible .splash-contenido {
+  animation: splashEntrada .8s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes splashEntrada {
+  0% {
+    transform: scale(.75) translateY(30px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04) translateY(-5px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+#splashEtiqueta {
+  color: #8deaff;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+#splashPlaneta {
+  font-size: clamp(32px, 6vw, 55px);
+  font-weight: 300;
+  margin-top: 12px;
+  color: white;
+  text-shadow: 0 0 20px #47cfff, 0 0 45px #3479ff;
+}
+
+.linea-luminosa {
+  width: 90px;
+  height: 2px;
+  margin: 23px auto;
+  background: linear-gradient(90deg, transparent, #52edff, #a8cfff, transparent);
+  box-shadow: 0 0 15px #48dfff;
+}
+
+#splashTitulo {
+  color: #c9eaff;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 17px;
+}
+
+#splashMensaje {
+  color: #e3e4f4;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+#volverUniverso {
+  margin-top: 30px;
+  padding: 13px 24px;
+  border-radius: 30px;
+  border: 1px solid rgba(106, 218, 255, .75);
+  background: rgba(25, 111, 170, .16);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#volverUniverso:hover {
+  background: rgba(25, 150, 210, .35);
+  box-shadow: 0 0 20px rgba(69, 208, 255, .4);
+}
+
+/* CARGA */
+
+#cargando {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  background: #030611;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+#cargando.oculto {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#cargando p {
+  color: #9ceaff;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.cargando-anillo {
+  width: 45px;
+  height: 45px;
+  border: 2px solid rgba(92, 224, 255, .15);
+  border-top-color: #72eaff;
+  border-right-color: #7c7aff;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* MÓVIL */
+
+@media (max-width: 600px) {
+  .sobre-titulo {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+
+  .descripcion {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #entrarUniverso {
+    padding: 16px 23px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  #encabezado {
+    top: 18px;
+  }
+
+  #encabezado p {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  #encabezado h2 {
+    font-size: 14px;
+  }
+
+  #musica {
+    top: auto;
+    right: 12px;
+    bottom: 55px;
+    padding: 8px 12px;
+    font-size: 9px;
+  }
+
+  #ayuda {
+    bottom: 18px;
+    font-size: 7px;
+    letter-spacing: .7px;
+    padding: 0 8px;
+  }
+
+  #ayuda .separador {
+    padding: 0 3px;
+  }
+
+  .splash-contenido {
+    padding: 32px 22px;
+  }
+
+  #splashMensaje {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  #splashTitulo {
+    font-size: 17px;
+  }
+
+  #volverUniverso {
+    font-size: 9px;
+    padding: 12px 17px;
+  }
+}

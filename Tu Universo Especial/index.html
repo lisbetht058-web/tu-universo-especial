@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#030611">
+
+  <title>Mi Universo Especial</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- CORRECCIÓN DE DEPENDENCIAS THREE.JS -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <main id="universo">
+
+    <div id="escena3D"></div>
+
+    <section id="bienvenida">
+      <div class="estrellas-fondo"></div>
+
+      <div class="bienvenida-contenido">
+        <p class="sobre-titulo">UN LUGAR FUERA DE ESTE MUNDO</p>
+
+        <h1>Bienvenido a <span>Mi Universo</span></h1>
+
+        <p class="descripcion">
+          Existe un pequeño universo que fue creado especialmente para ti...
+        </p>
+
+        <button id="entrarUniverso">
+          EXPLORAR UNIVERSO <span>✦</span>
+        </button>
+
+        <p class="pie">UNA EXPERIENCIA HECHA ESPECIALMENTE PARA TI</p>
+      </div>
+    </section>
+
+    <header id="encabezado">
+      <p>UN UNIVERSO PARA TI</p>
+      <h2>Elige un mundo y descubre su mensaje</h2>
+    </header>
+
+    <div id="ayuda">
+      <span>↔</span> ARRASTRA PARA GIRAR EL UNIVERSO
+      <span class="separador">•</span>
+      TOCA UN PLANETA PARA DESCUBRIR SU MENSAJE
+    </div>
+
+    <button id="musica" aria-label="Activar música">
+      <span id="iconoMusica">♫</span>
+      <span id="textoMusica">ACTIVAR MÚSICA</span>
+    </button>
+
+    <section id="splash" aria-hidden="true">
+      <div class="splash-particulas"></div>
+
+      <div class="splash-contenido">
+        <p id="splashEtiqueta">MENSAJE DEL UNIVERSO</p>
+        <h2 id="splashPlaneta">Saturno</h2>
+        <div class="linea-luminosa"></div>
+        <h3 id="splashTitulo">Un mundo especial</h3>
+        <p id="splashMensaje"></p>
+
+        <button id="volverUniverso">
+          ← VOLVER AL UNIVERSO
+        </button>
+      </div>
+    </section>
+
+    <div id="cargando">
+      <div class="cargando-anillo"></div>
+      <p>PREPARANDO TU UNIVERSO...</p>
+    </div>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
